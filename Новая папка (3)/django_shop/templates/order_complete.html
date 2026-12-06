@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Замовлення оформлено{% endblock %}
+{% block content %}
+<section class="panel empty-state" aria-labelledby="order-complete-title">
+    <p class="eyebrow">Дякуємо за покупку</p>
+    <h1 id="order-complete-title">Замовлення оформлено!</h1>
+    <p>Ваше замовлення успішно прийнято. Ми вже готуємо його до відправлення.</p>
+    <a class="button" href="{% url 'shop:product_list' %}">Повернутися до каталогу</a>
+</section>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Кошик{% endblock %}
+{% block content %}
+<p class="eyebrow">Твоя ігрова колекція</p>
+<h1>Кошик</h1>
+{% if cart.items %}
+    <section class="cart-list">
+    {% for item in cart.items %}
+        <article class="cart-item">
+            {% if item.product.main_image %}<img src="{{ item.product.main_image.url }}" alt="" loading="lazy">{% else %}<div class="cart-placeholder cover-placeholder" aria-hidden="true">B</div>{% endif %}
+            <div>
+                <h2><a href="{% url 'shop:product_detail' item.product.slug %}">{{ item.product.name }}</a></h2>
+                <p>{{ item.quantity }} × {{ item.product.price }} грн · <strong>{{ item.total_price }} грн</strong></p>
+            </div>
+            <form method="post" action="{% url 'shop:cart_remove' item.product.id %}">{% csrf_token %}<button class="button-secondary" type="submit">Видалити</button></form>
+        </article>
+    {% endfor %}
+    </section>
+    <div class="cart-summary">
+        <div><h2>Разом до сплати</h2><strong>{{ cart.get_total_price }} грн</strong></div>
+        <a class="button" href="{% url 'shop:checkout' %}">Оформити замовлення</a>
+    </div>
+{% else %}
+    <section class="panel empty-state"><h2>Кошик поки порожній</h2><p>Саме час знайти гру для наступної пригоди.</p><a class="button" href="{% url 'shop:product_list' %}">Перейти до каталогу</a></section>
+{% endif %}
+{% endblock %}

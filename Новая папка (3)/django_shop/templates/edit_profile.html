@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+{% block title %}Редагування профілю{% endblock %}
+{% block content %}
+<p class="eyebrow">Налаштування акаунта</p>
+<h1>Редагування профілю</h1>
+<form method="post" enctype="multipart/form-data" class="panel">
+    {% csrf_token %}
+    <h2>Особисті дані</h2>{{ user_form.as_p }}
+    <h2>Профіль</h2>{{ profile_form.as_p }}
+    <button type="submit">Зберегти зміни</button>
+</form>
+{% endblock %}

@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Оформлення замовлення{% endblock %}
+{% block content %}
+<p class="eyebrow">Ще один крок</p>
+<h1>Оформлення замовлення</h1>
+<section class="panel" aria-labelledby="order-summary-title">
+    <h2 id="order-summary-title">Ваше замовлення</h2>
+    <ul>{% for item in cart_items %}<li>{{ item.product.name }} — {{ item.quantity }} × {{ item.product.price }} грн = <strong>{{ item.total_price }} грн</strong></li>{% endfor %}</ul>
+    <p>До сплати: <strong>{{ total_price }} грн</strong></p>
+</section>
+<h2>Адреса доставки</h2>
+<form method="post" class="panel">{% csrf_token %}{{ form.as_p }}<button type="submit">Підтвердити замовлення</button></form>
+{% endblock %}

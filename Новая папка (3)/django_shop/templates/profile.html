@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Мій профіль{% endblock %}
+{% block content %}
+<p class="eyebrow">Особистий простір</p>
+<h1>Мій профіль</h1>
+<section class="panel">
+    {% if profile.profile_picture %}<p><img class="profile-photo" src="{{ profile.profile_picture.url }}" alt="Фото профілю"></p>{% endif %}
+    <p><strong>{{ request.user.username }}</strong></p>
+    <p>{{ request.user.first_name }} {{ request.user.last_name }}</p>
+    <p>{{ request.user.email }}</p>
+    <p>Телефон: {{ profile.phone|default:'—' }}</p>
+    <p>Дата народження: {{ profile.birth_date|default:'—' }}</p>
+    <p>{{ profile.bio }}</p>
+    <a class="button" href="{% url 'shop:edit_profile' %}">Редагувати профіль</a>
+</section>
+{% endblock %}

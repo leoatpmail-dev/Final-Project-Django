@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Головна{% endblock %}
+{% block content %}
+<section class="home-editorial">
+    <div class="home-frame">
+        <div class="home-topline">
+            <a href="{% url 'shop:home' %}">BLACKPLAY</a>
+            <span>ІНТЕРАКТИВНИЙ ІГРОВИЙ ПРОСТІР</span>
+            <span>№ 001 — 2026</span>
+        </div>
+
+        <div class="home-main-grid">
+            <div class="home-copy">
+                <p class="home-kicker">КОЛЕКЦІЯ ІГОР <span>·</span> ТВОЯ НАСТУПНА ІСТОРІЯ</p>
+                <h1>BLACK<br><em>PLAY</em></h1>
+                <p class="home-manifesto">Нова гра — інший світ.<br><em>Знайди свій.</em></p>
+                <p class="home-description">Досліджуй каталог, обирай пригоду та повертайся до історій, які залишаються з тобою.</p>
+
+                <div class="home-actions">
+                    <a class="home-action-primary" href="{% url 'shop:product_list' %}">ДО КАТАЛОГУ <span aria-hidden="true">↗</span></a>
+                    <a class="home-action-secondary" href="{% url 'shop:cart_detail' %}">КОШИК <span>{{ cart|length }}</span></a>
+                </div>
+                <div class="home-account-links">
+                    {% if user.is_authenticated %}
+                        <a href="{% url 'shop:profile' %}">МІЙ ПРОФІЛЬ <span aria-hidden="true">↗</span></a>
+                    {% else %}
+                        <a href="{% url 'shop:login' %}">УВІЙТИ <span aria-hidden="true">↗</span></a>
+                        <a href="{% url 'shop:register' %}">СТВОРИТИ АКАУНТ <span aria-hidden="true">↗</span></a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="home-art" role="img" aria-label="Абстрактна синя світлова сфера">
+                <div class="home-art-index">FIG. 01 <span>СИГНАЛ / СВІТЛО / РУХ</span></div>
+                <div class="home-orb">
+                    <span class="home-orb-ring"></span>
+                    <span class="home-orb-glint"></span>
+                </div>
+                <div class="home-art-caption"><span>BLACKPLAY</span><span>ІГРОВА КОЛЕКЦІЯ</span></div>
+            </div>
+        </div>
+
+        <div class="home-spectrum"></div>
+        <div class="home-bottom">
+            <div class="home-swatches" aria-label="Палітра BLACKPLAY">
+                <div><span class="swatch swatch-night"></span><b>DEEP BLUE</b><small>#0C1525</small></div>
+                <div><span class="swatch swatch-cobalt"></span><b>COBALT</b><small>#075BEA</small></div>
+                <div><span class="swatch swatch-sky"></span><b>SKY SIGNAL</b><small>#009CFF</small></div>
+                <div><span class="swatch swatch-ice"></span><b>ICE</b><small>#E8F1FF</small></div>
+            </div>
+            <div class="home-signoff"><strong>BLACKPLAY</strong><em>play beyond</em><span>GAME STORE · EST. 2026</span></div>
+        </div>
+    </div>
+</section>
+{% endblock %}

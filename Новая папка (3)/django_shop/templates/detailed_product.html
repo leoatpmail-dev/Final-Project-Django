@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }}{% endblock %}
+{% block content %}
+<section class="product-layout">
+    <div class="product-artwork">
+        {% if product.main_image %}<img class="product-image" src="{{ product.main_image.url }}" alt="{{ product.name }}">{% else %}<div class="product-image cover-placeholder" aria-hidden="true">B</div>{% endif %}
+    </div>
+    <article class="product-info">
+        <header class="product-title-block">
+            <p class="game-meta">{{ product.category.name }}</p>
+            <h1>{{ product.name }}</h1>
+        </header>
+        <section class="product-description" aria-label="Опис товару">
+            {{ product.description|linebreaks }}
+        </section>
+        {% if product.platform %}
+        <div class="product-platform">
+            <span>Платформа</span>
+            <strong>{{ product.platform }}</strong>
+        </div>
+        {% endif %}
+        <div class="product-purchase">
+            <p class="price">{{ product.price }} грн</p>
+            <form method="post" action="{% url 'shop:cart_add' product.id %}">
+                {% csrf_token %}
+                <label>Кількість<input type="number" name="quantity" value="1" min="1" max="99"></label>
+                <button type="submit">Додати до кошика</button>
+            </form>
+        </div>
+    </article>
+</section>
+{% endblock %}
